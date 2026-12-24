@@ -1,0 +1,76 @@
+# GeoHarness's project-site generator (adapter project) reads this file: the values it cannot derive
+# from pyproject.toml, geoharness.toml, the generated .avarok/site.json or the committed benchmark
+# results. Reference: GeoHarness docs/project-sites.md.
+
+contact = "contact@avarok.net"
+manifest = "pyproject.toml"
+# Until hueline is on PyPI, .avarok/site.json lists no package; remove this when it does.
+installCommand = "pip install hueline"
+docsDirs = ["docs", "docs/design"]
+docsDescription = "The {name} documentation: item-by-item compatibility with {replaces.name} {replaces.version}, design notes, how identical output is proven and the benchmark method."
+homeCards = ["How it works", "What this does not prove"]
+
+[software]
+programmingLanguage = ["Python", "Rust"]
+applicationSubCategory = "Python library"
+
+[hero]
+headline = "The same HTML as {replaces.name}, {stat1} faster."
+lede = "Terminal output with ANSI colours to HTML or LaTeX, for Python: the same Ansi2HTMLConverter class, options, command-line flags and byte-identical output as ansi2html 1.9.5, whose own test suite passes unmodified. A Rust core that releases the GIL. MIT OR Apache-2.0."
+actions = [
+  { label = "Get started", href = "/#quick-start" },
+  { label = "See the benchmarks", href = "/#benchmarks" },
+]
+migration = [
+  "- from ansi2html import Ansi2HTMLConverter",
+  "+ from hueline import Ansi2HTMLConverter",
+]
+
+[[stats]]
+label = "faster on a 1 MB coloured log"
+sub = "{ours} vs {theirs} MB/s · ansi2html 1.9.5 · 1 thread"
+from = { file = "bench/results/2026-12-24-apple-m3-max.jsonl", key = "contender", where = { workload = "log", threads = 1 }, metric = "MBps", ours = "hueline", theirs = "ansi2html", better = "higher" }
+
+[[stats]]
+label = "faster on 256-colour and truecolour output"
+sub = "{ours} vs {theirs} MB/s · 1 MB · 1 thread"
+from = { file = "bench/results/2026-12-24-apple-m3-max.jsonl", key = "contender", where = { workload = "256-colour", threads = 1 }, metric = "MBps", ours = "hueline", theirs = "ansi2html", better = "higher" }
+
+[[stats]]
+label = "on ansi2html's own tests"
+sub = "ansi2html 1.9.5's 41 tests pass unmodified against hueline, in CI on every change"
+value = "0 fail"
+
+[bench]
+file = "bench/results/2026-12-24-apple-m3-max.jsonl"
+key = "contender"
+where = { workload = "log", threads = 1 }
+metric = "MBps"
+title = "Convert a 1 MB coloured log to HTML, 1 thread"
+caption = "Median of {runs} processes on an {machine}, Python {python}. Raw data is committed; the chart is generated from it."
+unit = "MB of input per second, higher is better"
+rows = [
+  { match = "hueline", label = "hueline 0.1.0", ours = true },
+  { match = "ansi2html", label = "ansi2html 1.9.5", ours = false },
+  { match = "rich", label = "rich 15.0.0 (different HTML)", ours = false },
+]
+
+[[nav]]
+label = "Docs"
+href = "/docs/"
+
+[[nav]]
+label = "Benchmarks"
+href = "/#benchmarks"
+
+[[nav]]
+label = "Compatibility"
+href = "/docs/compat/"
+
+[[nav]]
+label = "GitHub"
+href = "{repo}"
+
+[[nav]]
+label = "PyPI"
+href = "{registry}"

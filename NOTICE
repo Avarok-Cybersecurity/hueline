@@ -1,0 +1,18 @@
+hueline
+Copyright 2026 Thomas Braun
+
+Licensed under either of the Apache License, Version 2.0 (LICENSE-APACHE) or the MIT
+licence (LICENSE-MIT), at your option.
+
+hueline is an independent implementation of the public interface of the Python package
+ansi2html 1.9.5. It was written in a clean room from a behavioural specification (docs/spec/,
+produced by black-box observation and the package's documentation), the ECMA-48 standard, the
+xterm control sequence documentation and the Python documentation. The table of Unicode decimal
+digits is derived from the Unicode Character Database; see THIRD-PARTY-NOTICES.md.
+
+hueline contains no code from ansi2html (LGPL-3.0-or-later) or from any other copyleft work;
+neither ansi2html's source nor its tests were read. ansi2html was used only as a black-box
+oracle in differential tests and benchmarks, and its own test suite is fetched at a pinned
+version when CI runs, never committed here. The colour values of the style sheets are reproduced
+so that the output is identical; where a published source for a palette exists (xterm,
+Solarized, Tango, Dracula) the values match it.

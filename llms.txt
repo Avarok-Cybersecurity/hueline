@@ -1,0 +1,42 @@
+# hueline
+
+> hueline converts text containing ANSI escape sequences (terminal colours, bold, underline,
+> 256-colour and truecolour codes, OSC 8 links) into HTML with CSS classes or inline styles, or
+> into LaTeX. It is a drop-in replacement for the Python package ansi2html 1.9.5: the same
+> Ansi2HTMLConverter class and eleven options, style and util modules, command-line flags and
+> byte-identical output. ansi2html's own test suite (41 tests) passes unmodified against it. It
+> is an independent implementation with a Rust core.
+
+Package: hueline (import hueline); PyPI https://pypi.org/project/hueline/
+Version: 0.1.0
+License: MIT OR Apache-2.0
+Repository: https://github.com/Avarok-Cybersecurity/hueline
+Website: https://hueline.avarok.net
+Published by: Avarok Cybersecurity (https://github.com/Avarok-Cybersecurity)
+Python: CPython 3.9 or newer; Linux, macOS, Windows wheels; no runtime dependencies
+
+## Migrating from ansi2html
+
+Change the import; nothing else.
+
+    from hueline import Ansi2HTMLConverter   # was: from ansi2html import Ansi2HTMLConverter
+    import hueline as ansi2html              # for code that uses ansi2html.style / .util
+
+The command is `hueline` instead of `ansi2html`, with the same flags. Differences a caller can
+notice are listed in docs/COMPAT.md (the command name, the version attribute, regex attributes
+and inline `styles` edits that are not read back, private members).
+
+## Speed (Apple M3 Max, Python 3.13.3, median of 5 processes)
+
+- 1 MB coloured log to HTML: 240 MB/s vs ansi2html 1.9.5 6.49 MB/s (37.00x, 1 thread);
+- the same log with inline styles: 42.19x; 256-colour and truecolour output: 9.52x;
+- plain text with no escapes: 6.78x; 1,000 short lines, one call each: 16.52x;
+- 4 threads: 821 MB/s vs 5.82 MB/s (the GIL is released while converting).
+Measured on a shared machine (1-minute load up to 19.47); raw data in bench/results/.
+
+## Docs
+
+- README: https://github.com/Avarok-Cybersecurity/hueline#readme
+- Compatibility, item by item: https://hueline.avarok.net/docs/compat/
+- Design: https://hueline.avarok.net/docs/design/
+- Benchmark method: https://hueline.avarok.net/docs/design/05-bench/

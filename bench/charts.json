@@ -1,0 +1,30 @@
+{
+  "name": "hueline",
+  "inputs": [
+    "bench/results/2026-12-24-apple-m3-max.jsonl"
+  ],
+  "docs": [
+    "README.md",
+    "docs/design/05-bench.md"
+  ],
+  "singleThread": [
+    "log",
+    "log-inline",
+    "256-colour",
+    "plain",
+    "tiny-lines"
+  ],
+  "headline": {
+    "workload": "log",
+    "threads": [
+      1,
+      4,
+      16
+    ]
+  },
+  "series": [
+    "hueline",
+    "ansi2html",
+    "rich"
+  ]
+}
