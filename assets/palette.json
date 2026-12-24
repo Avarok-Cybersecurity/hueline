@@ -1,0 +1,9 @@
+{
+  "name": "hueline",
+  "accent": { "light": "#c2410c", "dark": "#fdba74" },
+  "brand": { "light": "#7e22ce", "dark": "#d8b4fe" },
+  "mark": {
+    "light": { "hot": "#c2410c", "cool": "#7e22ce" },
+    "dark": { "hot": "#fdba74", "cool": "#d8b4fe" }
+  }
+}
