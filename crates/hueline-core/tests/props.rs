@@ -12,21 +12,32 @@ use proptest::prelude::*;
 fn fragment(cursor_up: bool) -> impl Strategy<Value = String> {
     let param = prop_oneof![
         (0u32..110).prop_map(|n| n.to_string()),
-        Just("38;5;".to_string()),
-        Just("48;2;".to_string()),
+        Just("38".to_string()),
+        Just("48".to_string()),
+        Just("5".to_string()),
+        Just("2".to_string()),
         Just("99999999999999999999".to_string()),
         Just("３".to_string()),
-        Just(":".to_string()),
-        Just(";".to_string()),
     ];
+    let sep = prop_oneof![6 => Just(";"), 2 => Just(":"), 1 => Just(";;"), 1 => Just(";:"), 1 => Just("")];
     let finals: &'static [&'static str] = if cursor_up {
         &["m", "M", "A", "K", "H", "a", "`"]
     } else {
         &["m", "M", "K", "H", "a", "`"]
     };
+    let sgr = (
+        proptest::collection::vec((param, sep), 0..8),
+        any::<bool>(),
+        proptest::sample::select(finals),
+    );
     prop_oneof![
-        3 => (proptest::collection::vec(param, 0..6), proptest::sample::select(finals))
-            .prop_map(|(ps, f)| format!("\x1b[{}{f}", ps.concat())),
+        3 => sgr.prop_map(|(ps, trailing, f)| {
+            let mut body: String = ps.iter().map(|(p, s)| format!("{p}{s}")).collect();
+            if !trailing {
+                body.truncate(body.trim_end_matches([';', ':']).len());
+            }
+            format!("\x1b[{body}{f}")
+        }),
         2 => "[a-z <>&\"'\n\r\t\u{7}é😀]{0,8}",
         1 => Just("\x1b]8;;http://x/?a=<1>\"\x07t<&>\x1b]8;;\x07".to_string()),
         1 => Just("\x1b(0qx".to_string()),
