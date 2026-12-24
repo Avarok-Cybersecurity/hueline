@@ -4,6 +4,7 @@ against the installed hueline, following the replay rules of docs/spec/test-suit
 import base64
 import json
 import os
+import re
 import subprocess
 import sys
 from pathlib import Path
@@ -28,7 +29,12 @@ CLI = _jsonl("cli.jsonl")
 
 # The recorded runs named the program "ansi2html"; argparse takes the name from argv[0].
 RUN_AS_ANSI2HTML = "import sys; sys.argv[0] = 'ansi2html'; from hueline.converter import main; main()"
-RECORDED_ON = (3, 13)
+RECORDED_ON = (3, 13, 3)
+# The cases were recorded with CPython's default limit on int() digit strings; an interpreter with
+# another limit (or none, as before 3.9.14/3.10.7) parses long SGR parameters differently.
+RECORDED_INT_LIMIT = 4300
+INT_LIMIT = getattr(sys, "get_int_max_str_digits", lambda: 0)()
+LONG_DIGIT_RUN = re.compile(r"\d{%d,}" % (RECORDED_INT_LIMIT + 1))
 
 
 def outcome(fn: Callable[[], Any]) -> Dict[str, Any]:
@@ -80,6 +86,8 @@ def replay(case: Dict[str, Any]) -> Any:
 
 @pytest.mark.parametrize("case", GOLDEN, ids=[c["id"] for c in GOLDEN])
 def test_golden(case: Dict[str, Any]) -> None:
+    if INT_LIMIT != RECORDED_INT_LIMIT and LONG_DIGIT_RUN.search(json.dumps(case, ensure_ascii=False)):
+        pytest.skip(f"recorded with an int() digit limit of {RECORDED_INT_LIMIT}; this interpreter's is {INT_LIMIT}")
     want = {"error": case["error"]} if "error" in case else {"output": case["output"]}
     assert replay(case) == want
 
@@ -95,8 +103,8 @@ def _from_argparse(case: Dict[str, Any]) -> bool:
 
 @pytest.mark.parametrize("case", CLI, ids=[c["id"] for c in CLI])
 def test_cli(case: Dict[str, Any]) -> None:
-    if _version_dependent(case) and sys.version_info[:2] != RECORDED_ON:
-        pytest.skip("argparse output was recorded on CPython 3.13")
+    if _version_dependent(case) and sys.version_info[:3] != RECORDED_ON:
+        pytest.skip("argparse output was recorded on CPython 3.13.3")
     stdin = base64.b64decode(case["stdin_b64"]) if "stdin_b64" in case else case["stdin"].encode("utf-8")
     env = {k: v for k, v in os.environ.items() if k != "PYTHONIOENCODING"}
     env.update(COLUMNS="80", LC_ALL="C.UTF-8")

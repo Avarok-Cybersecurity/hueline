@@ -4,6 +4,8 @@
 
 contact = "contact@avarok.net"
 manifest = "pyproject.toml"
+# Until hueline is on PyPI, .avarok/site.json lists no package; remove this when it does.
+installCommand = "pip install hueline"
 docsDirs = ["docs", "docs/design"]
 docsDescription = "The {name} documentation: item-by-item compatibility with {replaces.name} {replaces.version}, design notes, how identical output is proven and the benchmark method."
 homeCards = ["How it works", "What this does not prove"]
@@ -45,7 +47,7 @@ key = "contender"
 where = { workload = "log", threads = 1 }
 metric = "MBps"
 title = "Convert a 1 MB coloured log to HTML, 1 thread"
-caption = "Median of {runs} processes on an {cpu}. Raw data is committed; the chart is generated from it."
+caption = "Median of {runs} processes on an {machine}, Python {python}. Raw data is committed; the chart is generated from it."
 unit = "MB of input per second, higher is better"
 rows = [
   { match = "hueline", label = "hueline 0.1.0", ours = true },
