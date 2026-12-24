@@ -6,9 +6,10 @@ build-backend = "maturin"
 name = "hueline"
 version = "0.1.0"
 description = "Fast ANSI escape codes to HTML or LaTeX in Rust: a drop-in for ansi2html 1.9.5 with byte-identical output"
+readme = "README.md"
 requires-python = ">=3.9"
 license = "MIT OR Apache-2.0"
-license-files = ["LICENSE-MIT", "LICENSE-APACHE", "NOTICE"]
+license-files = ["LICENSE-MIT", "LICENSE-APACHE", "NOTICE", "THIRD-PARTY-NOTICES.md"]
 authors = [{ name = "Thomas Braun" }]
 keywords = ["ansi", "ansi2html", "html", "latex", "terminal", "colors", "escape-codes", "logs", "rust"]
 classifiers = [
@@ -23,6 +24,7 @@ classifiers = [
     "Programming Language :: Python :: 3.11",
     "Programming Language :: Python :: 3.12",
     "Programming Language :: Python :: 3.13",
+    "Programming Language :: Python :: 3.14",
     "Programming Language :: Python :: Implementation :: CPython",
     "Programming Language :: Rust",
     "Topic :: Terminals",
@@ -34,7 +36,8 @@ classifiers = [
 [project.urls]
 Homepage = "https://hueline.avarok.net"
 Repository = "https://github.com/Avarok-Cybersecurity/hueline"
-Documentation = "https://hueline.avarok.net"
+Documentation = "https://hueline.avarok.net/docs/"
+Changelog = "https://github.com/Avarok-Cybersecurity/hueline/blob/main/CHANGELOG.md"
 Issues = "https://github.com/Avarok-Cybersecurity/hueline/issues"
 
 [project.scripts]

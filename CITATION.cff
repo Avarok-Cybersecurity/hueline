@@ -1,0 +1,24 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it using these metadata."
+type: software
+title: "hueline"
+abstract: >-
+  ANSI escape sequences to HTML or LaTeX for Python: an independent implementation of the
+  ansi2html 1.9.5 interface (Ansi2HTMLConverter, the style and util modules, the command line)
+  with the same output, from a Rust core that releases the GIL.
+authors:
+  - family-names: "Braun"
+    given-names: "Thomas"
+version: "0.1.0"
+date-released: "2026-12-25"
+license: "MIT OR Apache-2.0"
+repository-code: "https://github.com/Avarok-Cybersecurity/hueline"
+url: "https://hueline.avarok.net"
+keywords:
+  - "ansi2html"
+  - "ansi"
+  - "ansi-to-html"
+  - "terminal"
+  - "python"
+  - "rust"
+  - "drop-in-replacement"
