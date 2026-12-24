@@ -22,7 +22,7 @@ if git grep -n unsafe -- 'crates/*.rs' | grep -v -E '^crates/hueline-(core|py)/s
   fail "" "unsafe (code or lint attribute) appears in crate sources outside the forbid lines"
 fi
 # Tracked files carry no machine-specific paths.
-if git grep -n -I -E '/Users/|/home/[a-z]|~/avarok' -- ':!:scripts/guards.sh'; then
+if git grep -n -I -E '/[U]sers/|/[h]ome/[a-z]|~/[a]varok'; then
   fail "" "a tracked file names a local path"
 fi
 [ "$offenders" -eq 0 ] || { echo "${offenders} guard failure(s)"; exit 1; }
