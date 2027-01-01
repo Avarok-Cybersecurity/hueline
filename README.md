@@ -47,7 +47,7 @@ JSON lines.
 ## Quick start
 
 ```sh
-pip install hueline
+pip install hueline==0.1.0
 ```
 
 ```python
@@ -71,6 +71,8 @@ Change the import; nothing else.
 - from ansi2html import Ansi2HTMLConverter
 + from hueline import Ansi2HTMLConverter
 ```
+
+In `requirements.txt`, write `hueline==0.1.0`. The pin is exact, so no later version reaches you before you choose it.
 
 Code that uses the submodules can import hueline under ansi2html's name: `import hueline as ansi2html` gives
 `ansi2html.converter`, `ansi2html.style` and `ansi2html.util`. The command is `hueline` instead of `ansi2html`, with
@@ -107,11 +109,11 @@ Method, workloads and machine: [docs/design/05-bench.md](docs/design/05-bench.md
 
 ### How it compares
 
-| library | version measured | API | licence | how it converts |
-|---|---|---|---|---|
-| **hueline** | 0.1.0 | ansi2html 1.9 | MIT OR Apache-2.0 | Rust single pass into one buffer, one call per document, GIL released |
-| ansi2html | 1.9.5 | ansi2html | LGPL-3.0-or-later | pure Python |
-| rich | 15.0.0 | its own (`Text.from_ansi`, `Console.export_html`) | MIT | pure Python; different HTML |
+| library | version measured | API | licence | how it converts | [dependencies](docs/DEPENDENCIES.md), all levels |
+|---|---|---|---|---|---:|
+| **hueline** | 0.1.0 | ansi2html 1.9 | MIT OR Apache-2.0 | Rust single pass into one buffer, one call per document, GIL released | 5, all inside the wheel |
+| ansi2html | 1.9.5 | ansi2html | LGPL-3.0-or-later | pure Python | 0 |
+| rich | 15.0.0 | its own (`Text.from_ansi`, `Console.export_html`) | MIT | pure Python; different HTML | 3 |
 
 ## What this does not prove
 
@@ -135,8 +137,8 @@ Method, workloads and machine: [docs/design/05-bench.md](docs/design/05-bench.md
 ## Compatibility
 
 CPython 3.9 or newer (one abi3 wheel per platform): Linux x86-64 and aarch64 (manylinux and musllinux), macOS arm64 and
-x86-64, Windows x64. No runtime dependencies. Typed (`py.typed`). Every public name, option, constant and flag is listed
-in [docs/COMPAT.md](docs/COMPAT.md).
+x86-64, Windows x64. It installs no other package; its wheel holds five crates. Typed (`py.typed`).
+Every public name, option, constant and flag is listed in [docs/COMPAT.md](docs/COMPAT.md).
 
 ## How it works
 

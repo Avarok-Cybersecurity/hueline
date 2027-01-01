@@ -10,7 +10,7 @@ or into LaTeX, under the same `Ansi2HTMLConverter` class with all eleven options
 command-line flags and the same output as [ansi2html](https://pypi.org/project/ansi2html/) 1.9.5.
 ansi2html's own 41-test suite passes unmodified against it. The core is written in Rust and releases
 the GIL while it converts, so on 4 threads hueline is 141× faster than ansi2html. Install it with
-`pip install hueline` ([PyPI](https://pypi.org/project/hueline/)); it needs CPython 3.9 or newer, has
+`pip install hueline==0.1.0` ([PyPI](https://pypi.org/project/hueline/)); it needs CPython 3.9 or newer, has
 no runtime dependencies, and is licensed MIT OR Apache-2.0.
 
 ## What is hueline?
