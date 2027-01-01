@@ -6,6 +6,11 @@ All notable changes to hueline are recorded here. The format follows
 
 ## [Unreleased]
 
+### Documentation
+
+- Every shown install line pins the exact version, and [docs/DEPENDENCIES.md](docs/DEPENDENCIES.md) counts the
+  dependencies on all levels beside those of ansi2html. CI checks the pins.
+
 ## [0.1.0] - 2026-12-25
 
 ### Added

@@ -25,5 +25,6 @@ fi
 if git grep -n -I -E '/[U]sers/|/[h]ome/[a-z]|~/[a]varok'; then
   fail "" "a tracked file names a local path"
 fi
+bash scripts/check-pins.sh || offenders=$((offenders + 1))
 [ "$offenders" -eq 0 ] || { echo "${offenders} guard failure(s)"; exit 1; }
 echo "guards: all clear"
