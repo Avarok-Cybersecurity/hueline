@@ -26,3 +26,12 @@ is in [COMPAT.md](COMPAT.md).
 - One source for each fact: the palettes and the static style sheet are generated from one
   table each; the benchmark charts and tables are generated from the committed JSON Lines.
 - Every check was shown to fail once against deliberately broken code before it was trusted.
+
+## Fuzzing
+
+`fuzz/` holds one cargo-fuzz target. It runs for two minutes on every change and for half an hour every week, with
+overflow checks on, from the seeds and what earlier runs collected.
+
+- `convert`: any text with any options: the output is UTF-8, text without escapes gives the same HTML as its escaped form, and a second run gives the same bytes.
+
+Without a target: the command line, several conversions in a row with one converter, and the Python layer.
